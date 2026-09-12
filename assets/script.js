@@ -1,89 +1,99 @@
-// ============ THEME TOGGLE ============
-const themeToggle = document.getElementById("themeToggle");
 const body = document.body;
-themeToggle.addEventListener("click", () => {
-  const next = body.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  body.setAttribute("data-theme", next);
+const themeToggle = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("temmy-theme");
+if (savedTheme === "light" || savedTheme === "dark")
+  body.dataset.theme = savedTheme;
+
+themeToggle?.addEventListener("click", () => {
+  const next = body.dataset.theme === "dark" ? "light" : "dark";
+  body.dataset.theme = next;
+  localStorage.setItem("temmy-theme", next);
 });
 
-// ============ MOBILE NAV ============
 const navBurger = document.getElementById("navBurger");
 const navLinks = document.getElementById("navLinks");
-navBurger.addEventListener("click", () => navLinks.classList.toggle("open"));
-navLinks
-  .querySelectorAll("a")
-  .forEach((a) =>
-    a.addEventListener("click", () => navLinks.classList.remove("open")),
-  );
+navBurger?.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  navBurger.setAttribute("aria-expanded", String(open));
+  navBurger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+});
+navLinks?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    navBurger?.setAttribute("aria-expanded", "false");
+    navBurger?.setAttribute("aria-label", "Open menu");
+  });
+});
 
-// ============ SECTIONS FOR RAIL + ACTIVE NAV ============
 const sections = Array.from(document.querySelectorAll("main .section[id]"));
 const railFill = document.getElementById("railFill");
 const railNodes = document.getElementById("railNodes");
 const navAnchors = document.querySelectorAll(".nav-links a");
 
-sections.forEach((sec, i) => {
+sections.forEach((section, index) => {
   const node = document.createElement("div");
   node.className = "rail-node";
-  node.style.top = `${(i / (sections.length - 1)) * 100}%`;
-  node.dataset.target = sec.id;
-  railNodes.appendChild(node);
+  node.style.top = `${sections.length > 1 ? (index / (sections.length - 1)) * 100 : 0}%`;
+  node.dataset.target = section.id;
+  railNodes?.appendChild(node);
 });
-const nodeEls = railNodes.querySelectorAll(".rail-node");
+const nodeEls = railNodes ? railNodes.querySelectorAll(".rail-node") : [];
 
 function onScroll() {
-  const scrollTop = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
-  railFill.style.height = progress + "%";
+  const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+  if (railFill)
+    railFill.style.height = `${Math.min(100, Math.max(0, progress))}%`;
 
-  let currentId = sections[0].id;
-  const triggerLine = window.innerHeight * 0.35;
-  sections.forEach((sec) => {
-    const rect = sec.getBoundingClientRect();
-    if (rect.top <= triggerLine) currentId = sec.id;
+  let currentId = sections[0]?.id || "";
+  const triggerLine = window.innerHeight * 0.34;
+  sections.forEach((section) => {
+    if (section.getBoundingClientRect().top <= triggerLine)
+      currentId = section.id;
   });
   navAnchors.forEach((a) =>
-    a.classList.toggle("active", a.getAttribute("href") === "#" + currentId),
+    a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`),
   );
-  nodeEls.forEach((n) =>
-    n.classList.toggle("active", n.dataset.target === currentId),
+  nodeEls.forEach((node) =>
+    node.classList.toggle("active", node.dataset.target === currentId),
   );
 }
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-// ============ REVEAL ON SCROLL ============
-document
-  .querySelectorAll(".section .container > *")
-  .forEach((el) => el.classList.add("reveal"));
+const revealEls = document.querySelectorAll(".section .container > *");
+revealEls.forEach((el) => {
+  if (!el.classList.contains("hero-inner") && !el.classList.contains("stats"))
+    el.classList.add("reveal");
+});
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) entry.target.classList.add("in");
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        revealObserver.unobserve(entry.target);
+      }
     });
   },
-  { threshold: 0.12 },
+  { threshold: 0.1 },
 );
 document
   .querySelectorAll(".reveal")
   .forEach((el) => revealObserver.observe(el));
 
-// ============ STAT COUNTERS ============
 const counters = document.querySelectorAll(".stat-num");
 const counterObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const el = entry.target;
-      const target = parseInt(el.dataset.count, 10);
-      const duration = 1200;
+      const target = Number(el.dataset.count || 0);
+      const duration = 900;
       const start = performance.now();
       function tick(now) {
         const p = Math.min(1, (now - start) / duration);
         el.textContent = Math.floor(p * target);
         if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = target;
       }
       requestAnimationFrame(tick);
       counterObserver.unobserve(el);
@@ -91,134 +101,210 @@ const counterObserver = new IntersectionObserver(
   },
   { threshold: 0.6 },
 );
-counters.forEach((c) => counterObserver.observe(c));
+counters.forEach((counter) => counterObserver.observe(counter));
 
-// ============ PROJECTS DATA ============
 const projects = [
   {
-    title: "OGA Awards",
-    tag: "Web Application",
-    tech: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    title: "Multi-Tenant School Management System",
+    tag: "SaaS / Web Application",
+    status: "In development",
+    tech: ["PHP", "MySQL", "JavaScript", "Bootstrap", "PDO"],
+    summary:
+      "A school management platform designed to let multiple schools operate independently within one application.",
     problem:
-      "The OGA Awards needed an online platform for nominations, voting and showcasing winners, with no existing digital presence.",
+      "Private schools need a structured system for managing administration, student records and financial operations without mixing data between schools.",
     solution:
-      "Designed and built a full web platform covering nomination submission, category browsing, and results presentation.",
+      "Developed a multi-tenant architecture with school-specific data isolation, authentication and role-based access, alongside modules for school administration, students, classes, sessions, terms, fees, payments and dashboards.",
     challenges:
-      "[Placeholder — a real constraint you worked around: time pressure, data structure, traffic, etc.]",
+      "Designing the database and access model so each school can work independently while sharing one application structure.",
     lessons:
-      "[Placeholder — what you'd do differently or what you learned about planning a real-world platform.]",
-    github: "#",
-    live: "#",
+      "Learned more about multi-tenant application architecture, permission design and keeping business data separated by tenant.",
+    github: null,
+    live: null,
   },
   {
-    title: "[Project Two]",
-    tag: "Web App",
-    tech: ["JavaScript", "Bootstrap"],
-    problem: "[Placeholder — what problem this project solved.]",
-    solution: "[Placeholder — how you approached the build.]",
-    challenges: "[Placeholder]",
-    lessons: "[Placeholder]",
-    github: "#",
-    live: "#",
+    title: "OGA Awards",
+    tag: "Live Web Application",
+    status: "Live",
+    tech: ["HTML", "CSS", "JavaScript", "PHP", "MySQL", "Flutterwave"],
+    summary:
+      "A live online platform for managing award events, nominations and public voting.",
+    problem:
+      "The event needed a digital platform for nominations, voting, event administration and online participation.",
+    solution:
+      "Designed and deployed a web platform covering event and nominee management, administrative workflows, public voting and online payment functionality.",
+    challenges:
+      "Turning a real event workflow into a reliable public-facing system while keeping administration and voting flows organized.",
+    lessons:
+      "Gained practical experience with live deployment, payment integration, database-backed workflows and maintaining a production application.",
+    github: null,
+    live: "https://ogaaward.xyz/",
   },
   {
-    title: "[Project Three]",
-    tag: "Personal Project",
-    tech: ["PHP", "MySQL"],
-    problem: "[Placeholder — what problem this project solved.]",
-    solution: "[Placeholder — how you approached the build.]",
-    challenges: "[Placeholder]",
-    lessons: "[Placeholder]",
-    github: "#",
-    live: "#",
+    title: "Gmail Bulk Email Management System",
+    tag: "API Integration",
+    status: "Built",
+    tech: ["PHP", "MySQL", "Gmail API", "Google OAuth"],
+    summary:
+      "A web-based system for managing bulk email campaigns across multiple authorized Gmail accounts.",
+    problem:
+      "Managing large recipient lists and email campaigns can become difficult when sending through separate Gmail accounts.",
+    solution:
+      "Built recipient and campaign management, email queue processing, sending-status tracking, activity logging, campaign progress monitoring and Gmail API integration using Google OAuth.",
+    challenges:
+      "Working with OAuth, Gmail API limits and server-side email delivery issues while keeping campaign status clear to the user.",
+    lessons:
+      "Strengthened my understanding of third-party APIs, OAuth authentication, queued processing and debugging production API failures.",
+    github: null,
+    live: null,
+  },
+  {
+    title: "Event Registration & Digital Ticketing System",
+    tag: "Web Application",
+    status: "Built",
+    tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
+    summary:
+      "A web-based event registration and digital ticket management system.",
+    problem:
+      "Event organizers need a simple way to collect attendee information and manage digital tickets.",
+    solution:
+      "Built database-driven registration workflows, digital ticket generation and management, and an administrative interface for event organizers.",
+    challenges:
+      "Designing a clean registration flow while keeping attendee and ticket records easy to manage.",
+    lessons:
+      "Improved my understanding of relational database workflows, form handling and admin-focused web applications.",
+    github: null,
+    live: null,
+  },
+  {
+    title: "Estate Management Digital Platform",
+    tag: "Departmental Platform",
+    status: "In development",
+    tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
+    summary:
+      "A departmental digital platform being developed for the Estate Management Department at OGITECH.",
+    problem:
+      "Departmental information and processes can be difficult to organize when handled across separate manual channels.",
+    solution:
+      "Developing a digital platform focused on centralizing departmental processes and information management.",
+    challenges:
+      "Translating departmental needs into a useful digital workflow while the project requirements are still evolving.",
+    lessons:
+      "Learning how to build software around a real organization's processes and requirements rather than around a tutorial project.",
+    github: null,
+    live: null,
+  },
+  {
+    title: "Campus Recycling Management System",
+    tag: "Final-Year Project",
+    status: "Academic project",
+    tech: ["Web Development", "Database", "Management System"],
+    summary:
+      "A web-based Campus Recycling Management System developed as an HND final-year project.",
+    problem:
+      "Campus recycling activities need a structured way to manage records and support better coordination.",
+    solution:
+      "Developed a web-based management system as part of my final-year academic work.",
+    challenges:
+      "Balancing academic project requirements with practical system design and implementation.",
+    lessons:
+      "Strengthened my ability to plan, build and document a complete software project around a defined problem.",
+    github: null,
+    live: null,
   },
 ];
 
 const projectsGrid = document.getElementById("projectsGrid");
-projects.forEach((p, i) => {
-  const card = document.createElement("div");
-  card.className = "proj-card";
-  card.innerHTML = `
-    <div class="proj-thumb">SCREENSHOT — ${p.title.toUpperCase()}</div>
-    <div class="proj-body">
-      <h3>${p.title}</h3>
-      <p>${p.problem}</p>
-      <div class="proj-tags">${p.tech.map((t) => `<span>${t}</span>`).join("")}</div>
-    </div>`;
-  card.addEventListener("click", () => openModal(i));
-  projectsGrid.appendChild(card);
-});
-
-// ============ PROJECT MODAL ============
 const modal = document.getElementById("projectModal");
 const modalBody = document.getElementById("modalBody");
 const modalBackdrop = document.getElementById("modalBackdrop");
 const modalClose = document.getElementById("modalClose");
 
-function openModal(i) {
-  const p = projects[i];
+function renderLinks(project) {
+  const links = [];
+  if (project.github)
+    links.push(
+      `<a href="${project.github}" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>`,
+    );
+  if (project.live)
+    links.push(
+      `<a href="${project.live}" class="btn btn-primary" target="_blank" rel="noopener">Live site ↗</a>`,
+    );
+  return links.length ? `<div class="modal-links">${links.join("")}</div>` : "";
+}
+
+function openModal(index) {
+  const project = projects[index];
   modalBody.innerHTML = `
-    <span class="eyebrow mono">${p.tag}</span>
-    <h3>${p.title}</h3>
-    <div class="proj-tags">${p.tech.map((t) => `<span>${t}</span>`).join("")}</div>
-    <div class="modal-kv"><h4>Problem</h4><p>${p.problem}</p></div>
-    <div class="modal-kv"><h4>Solution</h4><p>${p.solution}</p></div>
-    <div class="modal-kv"><h4>Challenges</h4><p>${p.challenges}</p></div>
-    <div class="modal-kv"><h4>Lessons Learned</h4><p>${p.lessons}</p></div>
-    <div class="modal-links">
-      <a href="${p.github}" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
-      <a href="${p.live}" class="btn btn-primary" target="_blank" rel="noopener">Live Site</a>
-    </div>`;
+    <span class="eyebrow mono">${project.tag}</span>
+    <h3 id="modalTitle">${project.title}</h3>
+    <div class="proj-tags">${project.tech.map((tech) => `<span>${tech}</span>`).join("")}</div>
+    <div class="modal-kv"><h4>Problem</h4><p>${project.problem}</p></div>
+    <div class="modal-kv"><h4>Solution</h4><p>${project.solution}</p></div>
+    <div class="modal-kv"><h4>Challenges</h4><p>${project.challenges}</p></div>
+    <div class="modal-kv"><h4>Lessons learned</h4><p>${project.lessons}</p></div>
+    ${renderLinks(project)}
+  `;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  modalClose?.focus();
 }
+
 function closeModal() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
-modalBackdrop.addEventListener("click", closeModal);
-modalClose.addEventListener("click", closeModal);
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeModal();
+
+projects.forEach((project, index) => {
+  const card = document.createElement("article");
+  card.className = "proj-card";
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.innerHTML = `
+    <div class="proj-thumb">
+      <span class="proj-status">${project.status}</span>
+      <span class="proj-number">PROJECT ${String(index + 1).padStart(2, "0")}</span>
+    </div>
+    <div class="proj-body">
+      <h3>${project.title}</h3>
+      <p>${project.summary}</p>
+      <div class="proj-tags">${project.tech
+        .slice(0, 4)
+        .map((tech) => `<span>${tech}</span>`)
+        .join("")}</div>
+      <div class="proj-link-hint">Open case study →</div>
+    </div>
+  `;
+  card.addEventListener("click", () => openModal(index));
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openModal(index);
+    }
+  });
+  projectsGrid?.appendChild(card);
 });
 
-// ============ CERTIFICATES + GALLERY PLACEHOLDER GRIDS ============
-const certGrid = document.getElementById("certGrid");
-for (let i = 1; i <= 8; i++) {
-  const tile = document.createElement("div");
-  tile.className = "grid-tile";
-  tile.textContent = `Certificate ${i.toString().padStart(2, "0")}`;
-  certGrid.appendChild(tile);
-}
-
-const galleryGrid = document.getElementById("galleryGrid");
-const galleryLabels = [
-  "OGA Awards",
-  "Presentations",
-  "School",
-  "Projects",
-  "Events",
-  "Awards",
-  "Certificates",
-  "Team",
-];
-galleryLabels.forEach((label) => {
-  const tile = document.createElement("div");
-  tile.className = "grid-tile";
-  tile.textContent = label;
-  galleryGrid.appendChild(tile);
+modalBackdrop?.addEventListener("click", closeModal);
+modalClose?.addEventListener("click", closeModal);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
 });
 
-// ============ CONTACT FORM (static placeholder) ============
-document.getElementById("contactForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-  alert(
-    "This form is a placeholder for now. Connect it to a backend or a service like Formspree to receive messages.",
+const contactForm = document.getElementById("contactForm");
+contactForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(contactForm);
+  const name = String(data.get("name") || "").trim();
+  const email = String(data.get("email") || "").trim();
+  const message = String(data.get("message") || "").trim();
+  const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+  const bodyText = encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\n\n${message}`,
   );
-  this.reset();
+  window.location.href = `https://mail.google.com/mail/?view=cm&fs=1&to=babayemi.tm@gmail.com&su=${subject}&body=${bodyText}`;
 });
 
-// ============ FOOTER YEAR ============
 document.getElementById("year").textContent = new Date().getFullYear();

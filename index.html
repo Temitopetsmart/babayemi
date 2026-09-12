@@ -3,47 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0b0f" />
     <title>Babayemi Temitayo Matthew — Software & Web Developer</title>
     <meta
       name="description"
-      content="Software & Web Developer, student leader, and builder. Portfolio of Babayemi Temitayo Matthew."
+      content="Portfolio of Babayemi Temitayo Matthew — Software & Web Developer and Website Manager based in Ogun State, Nigeria."
     />
+    <link rel="canonical" href="https://temitayo.pxxlspace.cv/" />
+    <meta
+      property="og:title"
+      content="Babayemi Temitayo Matthew — Software & Web Developer"
+    />
+    <meta
+      property="og:description"
+      content="Software & Web Developer, Website Manager and builder of practical web applications."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://temitayo.pxxlspace.cv/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/style.css" />
   </head>
   <body data-theme="dark">
-    <!-- process rail : signature scroll element -->
     <div class="rail" aria-hidden="true">
       <div class="rail-track"><div class="rail-fill" id="railFill"></div></div>
       <div class="rail-nodes" id="railNodes"></div>
     </div>
 
-    <!-- NAV -->
     <header class="nav" id="nav">
-      <a href="#home" class="nav-logo">BTM<span>.</span></a>
-      <nav class="nav-links" id="navLinks">
+      <a
+        href="#home"
+        class="nav-logo"
+        aria-label="Babayemi Temitayo Matthew home"
+        >BTM<span>.</span></a
+      >
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
         <a href="#home">Home</a>
         <a href="#about">About</a>
-        <a href="#journey">Journey</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#achievements">Achievements</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#goals">Goals</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#blog">Blog</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
+        <a
+          class="nav-cv"
+          href="assets/resume.pdf"
+          target="_blank"
+          rel="noopener"
+          >CV</a
+        >
         <button
           class="theme-toggle"
           id="themeToggle"
+          type="button"
           aria-label="Toggle light and dark mode"
         >
           <svg
@@ -54,6 +72,7 @@
             fill="none"
             stroke="currentColor"
             stroke-width="2"
+            aria-hidden="true"
           >
             <circle cx="12" cy="12" r="4" />
             <path
@@ -68,66 +87,97 @@
             fill="none"
             stroke="currentColor"
             stroke-width="2"
+            aria-hidden="true"
           >
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
           </svg>
         </button>
-        <button class="nav-burger" id="navBurger" aria-label="Open menu">
+        <button
+          class="nav-burger"
+          id="navBurger"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
           <span></span><span></span><span></span>
         </button>
       </div>
     </header>
 
     <main>
-      <!-- HOME -->
       <section id="home" class="section hero">
         <div class="hero-bg" aria-hidden="true"></div>
         <div class="container hero-inner">
-          <p class="eyebrow mono">SYS.00 — BOOT</p>
+          <p class="eyebrow mono">SYS.00 — HELLO WORLD</p>
           <h1 class="hero-title">
             Hi, I'm
             <span class="gold-text">Babayemi<br />Temitayo Matthew</span>
           </h1>
-          <p class="hero-role">Software &amp; Web Developer</p>
+          <p class="hero-role">
+            Software &amp; Web Developer · Website Manager
+          </p>
           <p class="hero-sub">
-            Building modern web experiences. Student leader. Problem solver.
-            Future software engineer.
+            I build practical web applications, manage live websites, and turn
+            real-world problems into reliable digital solutions.
           </p>
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">See my work</a>
-            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+            <a href="#projects" class="btn btn-primary">View my work</a>
+            <a
+              href="assets/resume.pdf"
+              class="btn btn-ghost"
+              target="_blank"
+              rel="noopener"
+              >View CV</a
+            >
+            <a href="#contact" class="btn btn-ghost">Contact me</a>
+          </div>
+          <div class="hero-links">
+            <a
+              href="https://github.com/temitopetsmart"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+            <a
+              href="https://linkedin.com/in/temitayo-babayemi-75ba11345"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn ↗</a
+            >
+            <a href="https://wa.me/2348107941563" target="_blank" rel="noopener"
+              >WhatsApp ↗</a
+            >
           </div>
         </div>
-        <div class="stats container">
+
+        <div class="stats container" aria-label="Highlights">
           <div class="stat">
-            <span class="stat-num mono" data-count="35">0</span
+            <span class="stat-num mono" data-count="6">0</span
             ><span class="stat-plus">+</span
-            ><span class="stat-label">Projects</span>
+            ><span class="stat-label">Selected projects</span>
           </div>
           <div class="stat">
-            <span class="stat-num mono" data-count="10">0</span
-            ><span class="stat-plus">+</span
-            ><span class="stat-label">Certificates</span>
+            <span class="stat-num mono" data-count="1">0</span
+            ><span class="stat-label">Live platform</span>
           </div>
           <div class="stat">
-            <span class="stat-num mono" data-count="5">0</span
-            ><span class="stat-plus">+</span
-            ><span class="stat-label">Leadership Roles</span>
+            <span class="stat-num mono" data-count="1">0</span
+            ><span class="stat-label">Research publication</span>
           </div>
           <div class="stat">
-            <span class="stat-num mono" data-count="1000">0</span
+            <span class="stat-num mono" data-count="1">0</span
+            ><span class="stat-label">Software Developer award</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num mono" data-count="1">0</span
             ><span class="stat-plus">+</span
-            ><span class="stat-label">Hours of Coding</span>
+            ><span class="stat-label">Leadership role</span>
           </div>
           <div class="stat">
             <span class="stat-num mono" data-count="2">0</span
             ><span class="stat-plus">+</span
-            ><span class="stat-label">Years of Experience</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num mono" data-count="12">0</span
-            ><span class="stat-plus">+</span
-            ><span class="stat-label">Technologies Learned</span>
+            ><span class="stat-label">Years building</span>
           </div>
         </div>
         <a href="#about" class="scroll-cue" aria-label="Scroll to about"
@@ -135,38 +185,32 @@
         ></a>
       </section>
 
-      <!-- ABOUT -->
       <section id="about" class="section">
         <div class="container">
           <p class="eyebrow mono">SYS.01 — ABOUT</p>
-          <h2 class="section-title">About</h2>
+          <h2 class="section-title">A developer who likes useful software.</h2>
           <div class="about-grid">
             <div class="about-text">
               <p class="lead">
-                I'm a passionate Software and Web Developer from Nigeria,
-                focused on building modern, user-friendly, and impactful digital
-                solutions.
+                I am a Software &amp; Web Development student at OGITECH with
+                hands-on experience building, deploying, and maintaining
+                database-driven web applications.
               </p>
               <p>
-                My journey into technology started with curiosity and gradually
-                grew into a passion for creating websites and web applications
-                that solve real problems. Every project I build gives me an
-                opportunity to improve my skills, explore new technologies, and
-                gain practical experience.
+                I work mainly with HTML, CSS, JavaScript, PHP and MySQL, with
+                practical experience in authentication, dashboards, APIs,
+                payment integration, hosting and database management.
               </p>
               <p>
-                Beyond coding, I believe leadership is just as important as
-                technical ability. Serving as Head of Class for the Software
-                &amp; Web Development department has strengthened my
-                communication, organization, teamwork, and problem-solving
-                skills.
+                My projects are focused on real needs: school management, online
+                voting, event registration, email automation and departmental
+                digitization. I also have experience supporting users in an
+                educational environment.
               </p>
               <p>
-                I'm currently expanding my knowledge in JavaScript, PHP, MySQL,
-                Git, GitHub, and modern web development practices. My long-term
-                goal is to become a professional Software Engineer, contribute
-                to innovative technologies, and build products that make a
-                positive impact.
+                I am currently completing my HND and building toward a
+                professional career in software engineering and website
+                management.
               </p>
             </div>
             <div class="about-facts">
@@ -181,163 +225,44 @@
                 >
               </div>
               <div class="fact">
-                <span class="fact-k mono">Department</span
-                ><span class="fact-v">Software &amp; Web Development</span>
-              </div>
-              <div class="fact">
-                <span class="fact-k mono">Current Level</span
-                ><span class="fact-v">HND II (Final Year)</span>
-              </div>
-              <div class="fact">
-                <span class="fact-k mono">Current Role</span
+                <span class="fact-k mono">Programme</span
                 ><span class="fact-v"
-                  >Student · Head of Class · Web Developer</span
+                  >Software &amp; Web Development / Computer Science</span
                 >
               </div>
               <div class="fact">
-                <span class="fact-k mono">Specialization</span
+                <span class="fact-k mono">Level</span
+                ><span class="fact-v">HND II · Final Year</span>
+              </div>
+              <div class="fact">
+                <span class="fact-k mono">Focus</span
                 ><span class="fact-v"
-                  >Frontend &amp; Backend Web Development</span
+                  >Web Development · Website Management · Practical
+                  Software</span
                 >
+              </div>
+              <div class="fact">
+                <span class="fact-k mono">Languages</span
+                ><span class="fact-v">English · Yoruba</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- JOURNEY -->
-      <section id="journey" class="section alt">
+      <section id="skills" class="section alt">
         <div class="container">
-          <p class="eyebrow mono">SYS.02 — JOURNEY</p>
-          <h2 class="section-title">Journey</h2>
-          <p class="section-sub">The path so far — updated as it continues.</p>
-          <div class="timeline" id="timeline">
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <span class="tl-year mono">2003</span>
-              <div class="tl-body">
-                <h3>Born</h3>
-                <p>Born in Lagos State, Nigeria.</p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <span class="tl-year mono">2021</span>
-              <div class="tl-body">
-                <h3>Admission into OGITECH</h3>
-                <p>
-                  Gained admission into Ogun State Institute of Technology to
-                  study Software &amp; Web Development.
-                </p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <span class="tl-year mono">2022</span>
-              <div class="tl-body">
-                <h3>Completed ND, Started Industrial Training</h3>
-                <p>
-                  Completed my National Diploma programme and proceeded to
-                  Industrial Training (IT), gaining practical experience and
-                  improving my professional skills.
-                </p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <span class="tl-year mono">2024</span>
-              <div class="tl-body">
-                <h3>Started HND</h3>
-                <p>
-                  Completed my Industrial Training (IT) and proceeded to Higher
-                  National Diploma.
-                </p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <span class="tl-year mono">2024</span>
-              <div class="tl-body">
-                <h3>Took Web Development Seriously</h3>
-                <p>
-                  Focused on HTML, CSS, Bootstrap, JavaScript, PHP, and MySQL.
-                </p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <span class="tl-year mono">2024 ...</span>
-              <div class="tl-body">
-                <h3>Head of Class</h3>
-                <p>
-                  Elected Head of Class for the Software &amp; Web Development
-                  department.
-                </p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <span class="tl-year mono">2026</span>
-              <div class="tl-body">
-                <h3>Built OGA Awards</h3>
-                <p>
-                  Developed the OGA Awards Platform, a complete event management
-                  and voting system.
-                </p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <span class="tl-year mono">2026</span>
-              <div class="tl-body">
-                <h3>Campus Recycling System</h3>
-                <p>
-                  Developed a Campus Recycling Management System as my
-                  final-year project.
-                </p>
-              </div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <span class="tl-year mono">2026</span>
-              <div class="tl-body">
-                <h3>Started This Portfolio</h3>
-                <p>
-                  Began building my professional portfolio website to showcase
-                  my journey, projects, and growth.
-                </p>
-              </div>
-            </div>
-            <div class="tl-item tl-future">
-              <div class="tl-dot"></div>
-              <span class="tl-year mono">→</span>
-              <div class="tl-body">
-                <h3>Future…</h3>
-                <p>
-                  Continue learning, build impactful software solutions,
-                  contribute to open-source projects, and become a world-class
-                  Software Engineer.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SKILLS -->
-      <section id="skills" class="section">
-        <div class="container">
-          <p class="eyebrow mono">SYS.03 — SKILLS</p>
-          <h2 class="section-title">Skills</h2>
+          <p class="eyebrow mono">SYS.02 — SKILLS</p>
+          <h2 class="section-title">Tools I use to build and maintain.</h2>
           <div class="skills-grid">
             <div class="skill-card">
               <h3 class="mono">Frontend</h3>
               <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>Bootstrap</li>
-                <li>Tailwind</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
                 <li>JavaScript</li>
+                <li>Bootstrap</li>
+                <li>Tailwind CSS</li>
               </ul>
             </div>
             <div class="skill-card">
@@ -345,6 +270,30 @@
               <ul>
                 <li>PHP</li>
                 <li>MySQL</li>
+                <li>PDO</li>
+                <li>REST APIs</li>
+                <li>CRUD Systems</li>
+              </ul>
+            </div>
+            <div class="skill-card">
+              <h3 class="mono">Web Management</h3>
+              <ul>
+                <li>cPanel</li>
+                <li>Web Hosting</li>
+                <li>Domain Management</li>
+                <li>SSL</li>
+                <li>Website Maintenance</li>
+                <li>Troubleshooting</li>
+              </ul>
+            </div>
+            <div class="skill-card">
+              <h3 class="mono">Integration</h3>
+              <ul>
+                <li>Gmail API</li>
+                <li>Google OAuth</li>
+                <li>Flutterwave</li>
+                <li>Authentication</li>
+                <li>Role-Based Access</li>
               </ul>
             </div>
             <div class="skill-card">
@@ -353,19 +302,8 @@
                 <li>Git</li>
                 <li>GitHub</li>
                 <li>VS Code</li>
-                <li>Figma</li>
                 <li>XAMPP</li>
-              </ul>
-            </div>
-            <div class="skill-card">
-              <h3 class="mono">Soft Skills</h3>
-              <ul>
-                <li>Leadership</li>
-                <li>Communication</li>
-                <li>Teamwork</li>
-                <li>Problem Solving</li>
-                <li>Critical Thinking</li>
-                <li>Time Management</li>
+                <li>Figma</li>
               </ul>
             </div>
             <div class="skill-card skill-card-learning">
@@ -374,504 +312,266 @@
                 <li>React</li>
                 <li>Laravel</li>
                 <li>Node.js</li>
-                <li>APIs</li>
+                <li>Modern APIs</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- EXPERIENCE -->
-      <section id="experience" class="section alt">
+      <section id="experience" class="section">
         <div class="container">
-          <p class="eyebrow mono">SYS.04 — EXPERIENCE</p>
+          <p class="eyebrow mono">SYS.03 — EXPERIENCE</p>
           <h2 class="section-title">Experience</h2>
           <div class="exp-grid">
-            <div class="exp-card">
-              <span class="exp-tag mono">Leadership</span>
-              <h3>Head of Class</h3>
-              <p class="exp-meta">
-                Ogun State Institute of Technology (OGITECH) · 2026 – Present
-              </p>
+            <article class="exp-card">
+              <span class="exp-tag mono">Development</span>
+              <h3>Web Developer / Software Developer</h3>
+              <p class="exp-meta">Independent Projects · 2024–Present</p>
               <ul class="exp-list">
-                <li>Represent the interests of my classmates</li>
-                <li>Coordinate communication between students and lecturers</li>
-                <li>Organize meetings and academic activities</li>
-                <li>Share important academic information</li>
-                <li>Support students in resolving academic challenges</li>
+                <li>
+                  Design and develop database-driven web applications from
+                  concept through deployment.
+                </li>
+                <li>Build responsive interfaces and PHP/MySQL backends.</li>
+                <li>
+                  Implement authentication, role-based access control and
+                  administrative dashboards.
+                </li>
+                <li>
+                  Deploy and maintain applications on live hosting environments.
+                </li>
+                <li>
+                  Manage databases, domains, SSL and cPanel-based hosting.
+                </li>
+                <li>
+                  Integrate APIs and troubleshoot application or hosting issues.
+                </li>
               </ul>
-            </div>
-            <div class="exp-card">
-              <span class="exp-tag mono">Industrial Training</span>
+            </article>
+            <article class="exp-card">
+              <span class="exp-tag mono">IT</span>
               <h3>IT Student</h3>
-              <p class="exp-meta">
-                Prince &amp; Princess School · January 2024 – December 2024
-              </p>
-              <ul class="exp-list">
-                <li>Assisted with computer operations</li>
-                <li>Supported administrative and technical activities</li>
-                <li>Improved communication and workplace professionalism</li>
-                <li>
-                  Gained practical experience in an educational environment
-                </li>
-              </ul>
-            </div>
-            <div class="exp-card">
-              <span class="exp-tag mono">Freelance</span>
-              <h3>Freelance Web Developer</h3>
-              <p class="exp-meta">2025 – Present</p>
-              <ul class="exp-list">
-                <li>Design responsive websites</li>
-                <li>
-                  Develop frontend interfaces using HTML, CSS, Bootstrap, and
-                  Tailwind CSS
-                </li>
-                <li>Build dynamic web applications using PHP and MySQL</li>
-                <li>
-                  Improve existing websites and deliver projects based on client
-                  requirements
-                </li>
-              </ul>
-            </div>
-            <div class="exp-card">
-              <span class="exp-tag mono">Personal</span>
-              <h3>Personal Projects</h3>
-              <p class="exp-meta">Ongoing</p>
+              <p class="exp-meta">Crown Prince &amp; Princess School · 2024</p>
               <ul class="exp-list">
                 <li>
-                  Build practical projects to improve my programming skills
+                  Supported computer operations and day-to-day technical
+                  activities.
                 </li>
-                <li>Learn new technologies through real-world applications</li>
-                <li>Experiment with modern web development techniques</li>
-                <li>Maintain projects using Git and GitHub</li>
+                <li>
+                  Assisted with troubleshooting and basic technology support.
+                </li>
+                <li>
+                  Gained practical workplace experience in an educational
+                  environment.
+                </li>
               </ul>
-            </div>
+            </article>
+            <article class="exp-card">
+              <span class="exp-tag mono">Leadership</span>
+              <h3>Head of Class (HOC)</h3>
+              <p class="exp-meta">OGITECH · Software &amp; Web Development</p>
+              <ul class="exp-list">
+                <li>
+                  Coordinated communication between students and lecturers.
+                </li>
+                <li>
+                  Organized academic information, announcements and class
+                  activities.
+                </li>
+                <li>
+                  Represented students in class and departmental activities.
+                </li>
+              </ul>
+            </article>
+            <article class="exp-card">
+              <span class="exp-tag mono">Training</span>
+              <h3>Web Development Instructor / Trainer</h3>
+              <p class="exp-meta">Temmy Tech · Code Your Future</p>
+              <ul class="exp-list">
+                <li>
+                  Organized practical beginner-focused web development training.
+                </li>
+                <li>
+                  Taught HTML and CSS fundamentals through practical exercises.
+                </li>
+                <li>
+                  Reviewed assignments and assisted students with development
+                  setup.
+                </li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- PROJECTS -->
-      <section id="projects" class="section">
+      <section id="projects" class="section alt">
         <div class="container">
-          <p class="eyebrow mono">SYS.05 — PROJECTS</p>
-          <h2 class="section-title">Projects</h2>
+          <p class="eyebrow mono">SYS.04 — PROJECTS</p>
+          <h2 class="section-title">Selected work</h2>
           <p class="section-sub">
-            Each project opens as a short case study — the problem, the build,
-            and what came out of it.
+            Real systems built around real problems. Open a project for the
+            story and available links.
           </p>
           <div class="projects-grid" id="projectsGrid"></div>
         </div>
       </section>
 
-      <!-- project modal -->
       <div class="modal" id="projectModal" aria-hidden="true">
         <div class="modal-backdrop" id="modalBackdrop"></div>
-        <div class="modal-panel" role="dialog" aria-modal="true">
-          <button class="modal-close" id="modalClose" aria-label="Close">
+        <div
+          class="modal-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modalTitle"
+        >
+          <button
+            class="modal-close"
+            id="modalClose"
+            type="button"
+            aria-label="Close project details"
+          >
             ×
           </button>
           <div class="modal-body" id="modalBody"></div>
         </div>
       </div>
 
-      <!-- ACHIEVEMENTS -->
-      <section id="achievements" class="section alt">
+      <section id="achievements" class="section">
         <div class="container">
-          <p class="eyebrow mono">SYS.06 — ACHIEVEMENTS</p>
-          <h2 class="section-title">Achievement Center</h2>
+          <p class="eyebrow mono">SYS.05 — ACHIEVEMENTS</p>
+          <h2 class="section-title">Proof beyond the code.</h2>
           <div class="ach-grid">
-            <div class="ach-card">
-              <span class="ach-icon">🏆</span>
-              <h3>Head of Class</h3>
+            <article class="ach-card">
+              <span class="ach-icon" aria-hidden="true">01</span>
+              <h3>Software Developer Award</h3>
               <p>
-                Successfully elected as Head of Class for the Software &amp; Web
-                Development department at OGITECH.
-              </p>
-            </div>
-            <div class="ach-card">
-              <span class="ach-icon">🏆</span>
-              <h3>Industrial Training Completed</h3>
-              <p>
-                Successfully completed a one-year Industrial Training programme
-                at Prince &amp; Princess School.
-              </p>
-            </div>
-            <div class="ach-card">
-              <span class="ach-icon">🏆</span>
-              <h3>OGA Awards Platform</h3>
-              <p>
-                Designed and developed a complete web platform for managing
-                nominations, voting, and event activities.
-              </p>
-            </div>
-            <div class="ach-card">
-              <span class="ach-icon">🏆</span>
-              <h3>Campus Recycling System</h3>
-              <p>
-                Developed a web-based Campus Recycling Management System as my
-                HND final-year project.
-              </p>
-            </div>
-            <div class="ach-card">
-              <span class="ach-icon">🏆</span>
-              <h3>Web Development Journey</h3>
-              <p>
-                Built multiple responsive websites and web applications while
-                continuously improving my technical skills.
-              </p>
-            </div>
-            <div class="ach-card">
-              <span class="ach-icon">🏆</span>
-              <h3>Git &amp; GitHub</h3>
-              <p>
-                Adopted Git and GitHub for version control and professional
-                software development workflow.
-              </p>
-            </div>
-            <div class="ach-card">
-              <span class="ach-icon">🏆</span>
-              <h3>Leadership</h3>
-              <p>
-                Successfully coordinated academic communication and represented
-                students as Head of Class.
-              </p>
-            </div>
-            <div class="ach-card">
-              <span class="ach-icon">🏆</span>
-              <h3>Continuous Learning</h3>
-              <p>
-                Committed to continuous learning by studying modern web
-                technologies and building practical projects.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CERTIFICATES -->
-      <section id="certificates" class="section">
-        <div class="container">
-          <p class="eyebrow mono">SYS.07 — CERTIFICATES</p>
-          <h2 class="section-title">Certificates</h2>
-          <div class="cert-grid" id="certGrid"></div>
-        </div>
-      </section>
-
-      <!-- LEADERSHIP -->
-      <section id="leadership" class="section alt">
-        <div class="container">
-          <p class="eyebrow mono">SYS.08 — LEADERSHIP</p>
-          <h2 class="section-title">Leadership</h2>
-          <div class="leadership-grid">
-            <div class="lead-text">
-              <p class="lead">
-                Serving as Head of Class for the Software &amp; Web Development
-                department has been one of the most valuable experiences of my
-                academic journey.
-              </p>
-              <p>
-                The role has given me the opportunity to represent my
-                classmates, communicate effectively with lecturers and school
-                management, and ensure important academic information reaches
-                every student on time. I've coordinated meetings, managed class
-                announcements, organized academic activities, and helped resolve
-                issues affecting students whenever possible.
-              </p>
-              <p>
-                I believe leadership is about service, responsibility, and
-                creating a positive impact — and this role has taught me how to
-                work with different personalities, manage responsibilities under
-                pressure, and contribute to the success of those around me.
-              </p>
-            </div>
-            <ul class="lead-points">
-              <li><span class="mono">01</span>Representing my classmates</li>
-              <li>
-                <span class="mono">02</span>Organizing meetings and academic
-                activities
-              </li>
-              <li>
-                <span class="mono">03</span>Coordinating communication with
-                lecturers
-              </li>
-              <li>
-                <span class="mono">04</span>Solving academic-related challenges
-              </li>
-              <li>
-                <span class="mono">05</span>Sharing important school information
-              </li>
-              <li>
-                <span class="mono">06</span>Promoting teamwork and collaboration
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- COMMUNITY -->
-      <section id="community" class="section">
-        <div class="container">
-          <p class="eyebrow mono">SYS.09 — COMMUNITY</p>
-          <h2 class="section-title">Community</h2>
-          <p class="section-sub" style="max-width: 640px">
-            I believe technology becomes more meaningful when knowledge is
-            shared and people grow together. Throughout my learning journey,
-            I've actively participated in student activities, collaborated with
-            classmates on projects, supported fellow students, and contributed
-            to academic discussions. I enjoy learning from other developers,
-            sharing ideas, and helping beginners whenever I can — and I look
-            forward to contributing more to developer communities, attending
-            tech events, participating in hackathons, and contributing to
-            open-source projects in the future.
-          </p>
-        </div>
-      </section>
-
-      <!-- GOALS / FOCUS / ROADMAP -->
-      <section id="goals" class="section">
-        <div class="container">
-          <p class="eyebrow mono">SYS.09B — FOCUS &amp; GOALS</p>
-          <h2 class="section-title">Where I'm headed</h2>
-          <div class="goals-grid">
-            <div class="goals-col">
-              <h3 class="mono">Current Focus</h3>
-              <ul class="goals-list">
-                <li>Improving my portfolio website</li>
-                <li>Mastering JavaScript</li>
-                <li>Learning React</li>
-                <li>Strengthening PHP and MySQL skills</li>
-                <li>Practicing Git and GitHub workflow</li>
-                <li>Building more real-world web applications</li>
-              </ul>
-            </div>
-            <div class="goals-col">
-              <h3 class="mono">Short-Term Goals</h3>
-              <ul class="goals-list">
-                <li>Master JavaScript and modern ES6+ concepts</li>
-                <li>Become highly proficient in React</li>
-                <li>Learn Laravel for backend development</li>
-                <li>Contribute to open-source projects</li>
-                <li>Secure internship and freelance opportunities</li>
-              </ul>
-            </div>
-            <div class="goals-col">
-              <h3 class="mono">Long-Term Goals</h3>
-              <ul class="goals-list">
-                <li>Become a professional Software Engineer</li>
-                <li>Build software that solves real-world problems</li>
-                <li>Start my own technology company</li>
-                <li>Mentor aspiring software developers</li>
-                <li>Make a positive impact through innovation</li>
-              </ul>
-            </div>
-          </div>
-
-          <h3 class="roadmap-title mono">Future Roadmap</h3>
-          <ul class="roadmap-list">
-            <li class="done">
-              <span class="roadmap-check">✅</span>Professional Portfolio
-              Website
-            </li>
-            <li class="done">
-              <span class="roadmap-check">✅</span>OGA Awards Platform
-            </li>
-            <li class="done">
-              <span class="roadmap-check">✅</span>Campus Recycling Management
-              System
-            </li>
-            <li>
-              <span class="roadmap-check">⬜</span>Student Management System
-            </li>
-            <li><span class="roadmap-check">⬜</span>E-Commerce Website</li>
-            <li>
-              <span class="roadmap-check">⬜</span>Learning Management System
-            </li>
-            <li>
-              <span class="roadmap-check">⬜</span>Hotel Management System
-            </li>
-            <li>
-              <span class="roadmap-check">⬜</span>Hospital Management System
-            </li>
-            <li>
-              <span class="roadmap-check">⬜</span>Inventory Management System
-            </li>
-            <li><span class="roadmap-check">⬜</span>SaaS Products</li>
-            <li>
-              <span class="roadmap-check">⬜</span>AI-Powered Web Applications
-            </li>
-            <li><span class="roadmap-check">⬜</span>Mobile Applications</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- GALLERY -->
-      <section id="gallery" class="section alt">
-        <div class="container">
-          <p class="eyebrow mono">SYS.10 — GALLERY</p>
-          <h2 class="section-title">Gallery</h2>
-          <div class="gallery-grid" id="galleryGrid"></div>
-        </div>
-      </section>
-
-      <!-- TESTIMONIALS -->
-      <section id="testimonials" class="section">
-        <div class="container">
-          <p class="eyebrow mono">SYS.11 — TESTIMONIALS</p>
-          <h2 class="section-title">Testimonials</h2>
-          <p class="section-sub" style="max-width: 640px">
-            This section will feature recommendations from lecturers,
-            classmates, clients, mentors, and collaborators who have worked with
-            me — giving insight into my professionalism, technical ability,
-            leadership, and commitment to quality work.
-          </p>
-          <div class="testi-grid">
-            <blockquote class="testi-card">
-              <p>
-                "[Placeholder testimonial from a lecturer, friend, or client.]"
-              </p>
-              <cite>— [Name], [Role]</cite>
-            </blockquote>
-            <blockquote class="testi-card">
-              <p>"[Placeholder testimonial.]"</p>
-              <cite>— [Name], [Role]</cite>
-            </blockquote>
-            <blockquote class="testi-card">
-              <p>"[Placeholder testimonial.]"</p>
-              <cite>— [Name], [Role]</cite>
-            </blockquote>
-          </div>
-        </div>
-      </section>
-
-      <!-- BLOG -->
-      <section id="blog" class="section alt">
-        <div class="container">
-          <p class="eyebrow mono">SYS.12 — BLOG</p>
-          <h2 class="section-title">Blog</h2>
-          <p class="section-sub">Notes from the learning process.</p>
-          <div class="blog-grid">
-            <article class="blog-card">
-              <span class="blog-date mono">Draft</span>
-              <h3>How I Built My First PHP Website</h3>
-              <p>
-                A look into my first experience building a dynamic website using
-                PHP and MySQL — the challenges I faced and how it improved my
-                understanding of backend development.
+                Recognized at the OGA Awards event for software development
+                work.
               </p>
             </article>
-            <article class="blog-card">
-              <span class="blog-date mono">Draft</span>
-              <h3>Learning Git and GitHub as a Beginner</h3>
+            <article class="ach-card">
+              <span class="ach-icon" aria-hidden="true">02</span>
+              <h3>Published Research</h3>
               <p>
-                My journey from knowing nothing about version control to
-                confidently using Git and GitHub to manage projects and maintain
-                clean workflows.
+                Published “Resilient Test Automation Framework for
+                Microservices: Addressing Integration, Scalability, and
+                Reliability.”
               </p>
             </article>
-            <article class="blog-card">
-              <span class="blog-date mono">Draft</span>
-              <h3>My Journey into Web Development</h3>
+            <article class="ach-card">
+              <span class="ach-icon" aria-hidden="true">03</span>
+              <h3>Cisco Certification</h3>
               <p>
-                A personal story about how curiosity led me into web
-                development, the technologies I've learned, and the progress
-                I've made through consistent practice.
+                Completed a Cisco certification. The exact certification title
+                can be added here later.
               </p>
             </article>
-            <article class="blog-card">
-              <span class="blog-date mono">Draft</span>
-              <h3>Building the OGA Awards Platform</h3>
+            <article class="ach-card">
+              <span class="ach-icon" aria-hidden="true">04</span>
+              <h3>HND Final Year</h3>
               <p>
-                An overview of how I designed and developed the OGA Awards
-                Platform — the planning, the challenges, and the lessons learned
-                from a real-world project.
+                Currently completing HND II in Software &amp; Web Development /
+                Computer Science at OGITECH.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- RESUME -->
-      <section id="resume" class="section">
-        <div class="container resume-inner">
-          <p class="eyebrow mono">SYS.13 — RESUME</p>
-          <h2 class="section-title">Resume</h2>
-          <p class="section-sub">
-            Download the full resume, or reach out directly.
-          </p>
-          <a href="assets/resume.pdf" class="btn btn-primary" download
-            >Download Resume</a
-          >
-        </div>
-      </section>
-
-      <!-- CONTACT -->
       <section id="contact" class="section alt">
         <div class="container">
-          <p class="eyebrow mono">SYS.14 — CONTACT</p>
-          <h2 class="section-title">Contact</h2>
+          <p class="eyebrow mono">SYS.06 — CONTACT</p>
+          <h2 class="section-title">Let's talk about the work.</h2>
           <div class="contact-grid">
             <div class="contact-info">
-              <a class="contact-line" href="mailto:you@example.com"
-                ><span class="mono">Email</span>you@example.com</a
+              <p class="contact-intro">
+                Available for website management, web development, software
+                projects, technical support and other practical digital work.
+              </p>
+              <a class="contact-line" href="mailto:babayemi.tm@gmail.com"
+                ><span class="mono">Email</span>babayemi.tm@gmail.com</a
               >
-              <a class="contact-line" href="tel:+2340000000000"
-                ><span class="mono">Phone</span>+234 000 000 0000</a
+              <a class="contact-line" href="tel:+2348107941563"
+                ><span class="mono">Phone</span>+234 810 794 1563</a
               >
               <a
                 class="contact-line"
-                href="https://wa.me/2340000000000"
+                href="https://wa.me/2348107941563"
                 target="_blank"
                 rel="noopener"
-                ><span class="mono">WhatsApp</span>Chat on WhatsApp</a
+                ><span class="mono">WhatsApp</span>Chat on WhatsApp ↗</a
               >
               <a
                 class="contact-line"
-                href="https://github.com/yourusername"
+                href="https://github.com/temitopetsmart"
                 target="_blank"
                 rel="noopener"
-                ><span class="mono">GitHub</span>github.com/yourusername</a
+                ><span class="mono">GitHub</span>github.com/temitopetsmart ↗</a
               >
               <a
                 class="contact-line"
-                href="https://linkedin.com/in/yourusername"
+                href="https://linkedin.com/in/temitayo-babayemi-75ba11345"
                 target="_blank"
                 rel="noopener"
                 ><span class="mono">LinkedIn</span
-                >linkedin.com/in/yourusername</a
-              >
-              <a
-                class="contact-line"
-                href="https://x.com/yourusername"
-                target="_blank"
-                rel="noopener"
-                ><span class="mono">X (Twitter)</span>x.com/yourusername</a
-              >
-              <a
-                class="contact-line"
-                href="https://instagram.com/yourusername"
-                target="_blank"
-                rel="noopener"
-                ><span class="mono">Instagram</span>@yourusername
-                <em class="optional-tag">optional</em></a
+                >linkedin.com/in/temitayo-babayemi-75ba11345 ↗</a
               >
               <div class="contact-line">
                 <span class="mono">Location</span>Ogun State, Nigeria
               </div>
             </div>
+
             <form class="contact-form" id="contactForm">
-              <label>Name<input type="text" name="name" required /></label>
-              <label>Email<input type="email" name="email" required /></label>
               <label
-                >Message<textarea name="message" rows="5" required></textarea>
+                >Name<input
+                  type="text"
+                  name="name"
+                  autocomplete="name"
+                  required
+              /></label>
+              <label
+                >Email<input
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  required
+              /></label>
+              <label
+                >Message<textarea name="message" rows="6" required></textarea>
               </label>
               <button type="submit" class="btn btn-primary">
-                Send Message
+                Send via Gmail
               </button>
               <p class="form-note">
-                Form is static for now — connect it to a backend or a service
-                like Formspree to make it live.
+                This opens a pre-filled Gmail message to me; no backend is
+                required.
               </p>
             </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section final-cta" aria-label="Final call to action">
+        <div class="container final-cta-inner">
+          <p class="eyebrow mono">SYS.07 — NEXT STEP</p>
+          <h2 class="section-title">
+            Need someone to build or manage your website?
+          </h2>
+          <p class="section-sub">
+            Let's discuss what you need, what already exists, and what can be
+            improved.
+          </p>
+          <div class="hero-cta">
+            <a href="mailto:babayemi.tm@gmail.com" class="btn btn-primary"
+              >Email me</a
+            ><a
+              href="assets/resume.pdf"
+              class="btn btn-ghost"
+              target="_blank"
+              rel="noopener"
+              >View CV</a
+            >
           </div>
         </div>
       </section>
@@ -880,7 +580,7 @@
     <footer class="footer">
       <div class="container footer-inner">
         <span>© <span id="year"></span> Babayemi Temitayo Matthew.</span>
-        <span class="mono">Built as a living system — Phase 1.</span>
+        <span class="mono">Software &amp; Web Developer · Website Manager</span>
       </div>
     </footer>
 
