@@ -278,17 +278,52 @@ function closeModal() {
   document.body.style.overflow = "";
 }
 
+function projectInterfacePreview(project) {
+  const variant = project.preview;
+  const label = project.live ? "Live website capture" : "Interface preview";
+  return `
+    <div class="project-visual project-visual-${variant}">
+      <div class="project-visual-topbar">
+        <span class="visual-dots"><i></i><i></i><i></i></span>
+        <span class="visual-address">${project.live ? new URL(project.live).hostname : "project-interface.local"}</span>
+        <span class="visual-lock" aria-hidden="true">⌑</span>
+      </div>
+      <div class="project-visual-screen">
+        <aside class="visual-sidebar" aria-hidden="true">
+          <b>${variant === "oga-awards" ? "OGA" : variant === "herbora" ? "H" : variant === "email" ? "MAIL" : "APP"}</b>
+          <i></i><i></i><i></i><i></i>
+        </aside>
+        <div class="visual-main" aria-hidden="true">
+          <div class="visual-heading"><span></span><i></i></div>
+          <div class="visual-metrics"><i></i><i></i><i></i></div>
+          <div class="visual-content">
+            <div class="visual-panel visual-panel-large"><b></b><i></i><i></i><i></i><i></i></div>
+            <div class="visual-panel visual-panel-small"><b></b><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <span class="visual-caption mono">${label}</span>
+    </div>`;
+}
+
+function liveScreenshotUrl(url) {
+  return `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1200`;
+}
+
 projects.forEach((project, index) => {
   const card = document.createElement("article");
   card.className = "proj-card";
+  const livePreview = project.live
+    ? `<img class="proj-screenshot" src="${liveScreenshotUrl(project.live)}" alt="Screenshot preview of ${project.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
+    : "";
   card.innerHTML = `
     <button class="proj-open" type="button" aria-label="View details for ${project.title}">
       <div class="proj-thumb proj-thumb-${project.preview}">
         <span class="proj-status">${project.status}</span>
         <span class="proj-number mono">PROJECT ${String(index + 1).padStart(2, "0")}</span>
-        <div class="proj-preview-art" aria-hidden="true">
-          <span class="preview-window"><i></i><i></i><i></i><b></b><em></em></span>
-          <span class="preview-caption mono">${project.category.toUpperCase()}</span>
+        <div class="proj-preview-stage">
+          ${projectInterfacePreview(project)}
+          ${livePreview}
         </div>
       </div>
       <div class="proj-body">
@@ -300,10 +335,16 @@ projects.forEach((project, index) => {
       </div>
     </button>
     <div class="proj-card-actions">
-      ${project.live ? `<a href="${project.live}" target="_blank" rel="noopener">Live preview ↗</a>` : ""}
-      ${project.github ? `<a href="${project.github}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}
+      ${project.live ? `<a href="${project.live}" target="_blank" rel="noopener noreferrer">Live preview ↗</a>` : ""}
+      ${project.github ? `<a href="${project.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ""}
+      ${!project.live && !project.github ? `<span class="proj-private-note">Details available on request</span>` : ""}
     </div>
   `;
+  const screenshot = card.querySelector(".proj-screenshot");
+  screenshot?.addEventListener("error", () => {
+    screenshot.remove();
+    card.querySelector(".project-visual")?.classList.add("visual-fallback");
+  }, { once: true });
   card.querySelector(".proj-open")?.addEventListener("click", () => openModal(index));
   projectsGrid?.appendChild(card);
 });
