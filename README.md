@@ -31,6 +31,11 @@ https://temitayo.pxxlspace.cv/
 | Gmail Bulk Email Management System | Project showcase |
 | OGITECH Estate Management Digital Platform | In development |
 
+## Education
+
+- HND Computer Science, Ogun State Institute of Technology (OGITECH), 2024–2026 — CGPA 3.55/4.00, Diploma Class Distinction.
+- ND Computer Science, Ogun State Institute of Technology (OGITECH), 2021–2024.
+
 ## Technologies
 
 HTML, CSS, JavaScript, PHP, MySQL, Bootstrap, Tailwind CSS, PDO, REST API integration, Git and GitHub.
