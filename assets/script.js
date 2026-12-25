@@ -105,110 +105,137 @@ counters.forEach((counter) => counterObserver.observe(counter));
 
 const projects = [
   {
-    title: "Multi-Tenant School Management System",
-    tag: "SaaS / Web Application",
-    status: "In development",
-    tech: ["PHP", "MySQL", "JavaScript", "Bootstrap", "PDO"],
-    summary:
-      "A school management platform designed to let multiple schools operate independently within one application.",
-    problem:
-      "Private schools need a structured system for managing administration, student records and financial operations without mixing data between schools.",
-    solution:
-      "Developed a multi-tenant architecture with school-specific data isolation, authentication and role-based access, alongside modules for school administration, students, classes, sessions, terms, fees, payments and dashboards.",
-    challenges:
-      "Designing the database and access model so each school can work independently while sharing one application structure.",
-    lessons:
-      "Learned more about multi-tenant application architecture, permission design and keeping business data separated by tenant.",
-    github: null,
-    live: null,
+    title: "OGITECH Past Questions Bank",
+    tag: "Live Academic Platform",
+    status: "Live",
+    category: "Education",
+    preview: "question-bank",
+    tech: ["PHP", "MySQL", "JavaScript", "PWA", "SEO"],
+    summary: "A searchable academic resource platform that helps OGITECH students access past questions by department and course.",
+    problem: "Students need a central and accessible place to find relevant past questions for their courses.",
+    solution: "Built a responsive question bank with department and course organisation, PDF viewing, academic calendar features and an administrative content workflow.",
+    challenges: "Structuring a large academic resource library and keeping the public experience simple across devices.",
+    lessons: "Production deployment, content organisation, search visibility, PDF handling and progressive web application features.",
+    github: "https://github.com/Temitopetsmart/ogitech-past-questions-bank",
+    live: "https://ogitechsugquestionbank.com/",
   },
   {
     title: "OGA Awards",
     tag: "Live Web Application",
     status: "Live",
-    tech: ["HTML", "CSS", "JavaScript", "PHP", "MySQL", "Flutterwave"],
-    summary:
-      "A live online platform for managing award events, nominations and public voting.",
-    problem:
-      "The event needed a digital platform for nominations, voting, event administration and online participation.",
-    solution:
-      "Designed and deployed a web platform covering event and nominee management, administrative workflows, public voting and online payment functionality.",
-    challenges:
-      "Turning a real event workflow into a reliable public-facing system while keeping administration and voting flows organized.",
-    lessons:
-      "Gained practical experience with live deployment, payment integration, database-backed workflows and maintaining a production application.",
-    github: null,
+    category: "Events",
+    preview: "oga-awards",
+    tech: ["PHP", "MySQL", "JavaScript", "Flutterwave", "PHPMailer"],
+    summary: "A live awards platform supporting nominations, public participation, voting and event administration.",
+    problem: "The awards event needed a digital platform for managing nominees, public voting and administrative operations.",
+    solution: "Developed and deployed a database-backed platform with event workflows, administrative roles, online payment integration and public-facing pages.",
+    challenges: "Coordinating public-facing activity with secure administrative workflows and production hosting requirements.",
+    lessons: "Production application maintenance, payment integration, role-based permissions and operational reliability.",
+    github: "https://github.com/Temitopetsmart/oga-awards-v2",
     live: "https://ogaaward.xyz/",
+  },
+  {
+    title: "Herbora E-commerce",
+    tag: "Frontend Demo",
+    status: "Demo available",
+    category: "E-commerce",
+    preview: "herbora",
+    tech: ["HTML", "CSS", "JavaScript", "Responsive UI"],
+    summary: "A customer-facing e-commerce demo for a herbal products brand, designed around product discovery and a guided shopping journey.",
+    problem: "The business needed a clear online shopping experience that could later connect to a production backend.",
+    solution: "Created a responsive storefront concept covering product browsing, product details, cart, wishlist, checkout flow and customer-facing account screens.",
+    challenges: "Making the shopping journey understandable and consistent while preparing the frontend for future backend integration.",
+    lessons: "E-commerce user journeys, responsive product presentation and frontend readiness for backend services.",
+    github: "https://github.com/Temitopetsmart/Herbora",
+    live: "https://temitopetsmart.github.io/Herbora/",
+  },
+  {
+    title: "Event Registration & Digital Ticketing",
+    tag: "Web Application",
+    status: "Project repository",
+    category: "Events",
+    preview: "ticketing",
+    tech: ["PHP", "MySQL", "JavaScript", "QR Code"],
+    summary: "A web application for event registration and digital ticket administration.",
+    problem: "Event organisers need a structured way to register attendees and manage event access information.",
+    solution: "Built registration and ticket-management workflows with an administrative area for managing event information and attendee records.",
+    challenges: "Keeping attendee records and ticket-related workflows consistent between public registration and administration.",
+    lessons: "Database-backed registration, administrative workflows and practical event-system development.",
+    github: "https://github.com/Temitopetsmart/event_reg_digital_ticketing",
+    live: null,
+  },
+  {
+    title: "School Management System",
+    tag: "Management System",
+    status: "Project repository",
+    category: "Education",
+    preview: "school",
+    tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
+    summary: "A school management application for organising school information and administrative activities.",
+    problem: "School operations involve connected records and processes that are difficult to manage across disconnected tools.",
+    solution: "Developed a database-driven school management system with dedicated application areas and supporting documentation.",
+    challenges: "Organising school data and application workflows into a maintainable system.",
+    lessons: "Application structure, database design and building software around institutional workflows.",
+    github: "https://github.com/Temitopetsmart/sch_mgt_sys",
+    live: null,
+  },
+  {
+    title: "Campus Recycling Management System",
+    tag: "Academic Project",
+    status: "Project repository",
+    category: "Education",
+    preview: "recycling",
+    tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
+    summary: "A campus-focused platform supporting recycling awareness and management activities.",
+    problem: "Campus recycling initiatives benefit from better organisation of awareness, campaigns and related records.",
+    solution: "Developed a web-based system with student-facing and administrative functionality for campus recycling activities.",
+    challenges: "Translating an awareness and management concept into clear user-facing workflows.",
+    lessons: "Building a complete academic web project around a practical campus problem.",
+    github: "https://github.com/Temitopetsmart/campus-recycling_awareness_system",
+    live: null,
+  },
+  {
+    title: "Multi-Tenant School Management System",
+    tag: "SaaS / Web Application",
+    status: "In development",
+    category: "Education",
+    preview: "multi-tenant",
+    tech: ["PHP", "MySQL", "JavaScript", "Bootstrap", "PDO"],
+    summary: "A multi-school management platform designed to let separate schools operate within one application.",
+    problem: "Independent schools need their own administrative records without data being mixed with other schools.",
+    solution: "Developing a multi-tenant architecture with school-specific data separation, authentication, permissions and school administration modules.",
+    challenges: "Designing tenant-aware database access and permissions across shared application services.",
+    lessons: "Multi-tenant architecture, access-control design and data isolation.",
+    github: null,
+    live: null,
   },
   {
     title: "Gmail Bulk Email Management System",
     tag: "API Integration",
     status: "Built",
+    category: "Automation",
+    preview: "email",
     tech: ["PHP", "MySQL", "Gmail API", "Google OAuth"],
-    summary:
-      "A web-based system for managing bulk email campaigns across multiple authorized Gmail accounts.",
-    problem:
-      "Managing large recipient lists and email campaigns can become difficult when sending through separate Gmail accounts.",
-    solution:
-      "Built recipient and campaign management, email queue processing, sending-status tracking, activity logging, campaign progress monitoring and Gmail API integration using Google OAuth.",
-    challenges:
-      "Working with OAuth, Gmail API limits and server-side email delivery issues while keeping campaign status clear to the user.",
-    lessons:
-      "Strengthened my understanding of third-party APIs, OAuth authentication, queued processing and debugging production API failures.",
+    summary: "A web-based tool for managing email recipients and bulk campaigns through authorised Gmail accounts.",
+    problem: "Managing recipient lists and campaign activity across email accounts can become difficult without a central workflow.",
+    solution: "Built recipient and campaign management, queue processing, sending-status tracking and Gmail API integration using Google OAuth.",
+    challenges: "Handling API authorisation, provider limits and delivery status in a dependable workflow.",
+    lessons: "OAuth, third-party API integration, queue processing and asynchronous task management.",
     github: null,
     live: null,
   },
   {
-    title: "Event Registration & Digital Ticketing System",
-    tag: "Web Application",
-    status: "Built",
-    tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
-    summary:
-      "A web-based event registration and digital ticket management system.",
-    problem:
-      "Event organizers need a simple way to collect attendee information and manage digital tickets.",
-    solution:
-      "Built database-driven registration workflows, digital ticket generation and management, and an administrative interface for event organizers.",
-    challenges:
-      "Designing a clean registration flow while keeping attendee and ticket records easy to manage.",
-    lessons:
-      "Improved my understanding of relational database workflows, form handling and admin-focused web applications.",
-    github: null,
-    live: null,
-  },
-  {
-    title: "Estate Management Digital Platform",
+    title: "OGITECH Estate Management Digital Platform",
     tag: "Departmental Platform",
     status: "In development",
+    category: "Institutional",
+    preview: "estate",
     tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
-    summary:
-      "A departmental digital platform being developed for the Estate Management Department at OGITECH.",
-    problem:
-      "Departmental information and processes can be difficult to organize when handled across separate manual channels.",
-    solution:
-      "Developing a digital platform focused on centralizing departmental processes and information management.",
-    challenges:
-      "Translating departmental needs into a useful digital workflow while the project requirements are still evolving.",
-    lessons:
-      "Learning how to build software around a real organization's processes and requirements rather than around a tutorial project.",
-    github: null,
-    live: null,
-  },
-  {
-    title: "Campus Recycling Management System",
-    tag: "Final-Year Project",
-    status: "Academic project",
-    tech: ["Web Development", "Database", "Management System"],
-    summary:
-      "A web-based Campus Recycling Management System developed as an HND final-year project.",
-    problem:
-      "Campus recycling activities need a structured way to manage records and support better coordination.",
-    solution:
-      "Developed a web-based management system as part of my final-year academic work.",
-    challenges:
-      "Balancing academic project requirements with practical system design and implementation.",
-    lessons:
-      "Strengthened my ability to plan, build and document a complete software project around a defined problem.",
+    summary: "A departmental digital platform being developed for the OGITECH Estate Management Department.",
+    problem: "Departmental information and processes can be difficult to coordinate through separate manual channels.",
+    solution: "Developing a central digital platform around the department's information and workflow needs.",
+    challenges: "Translating departmental requirements into useful, maintainable digital workflows.",
+    lessons: "Requirements gathering and designing software around real institutional processes.",
     github: null,
     live: null,
   },
@@ -222,15 +249,9 @@ const modalClose = document.getElementById("modalClose");
 
 function renderLinks(project) {
   const links = [];
-  if (project.github)
-    links.push(
-      `<a href="${project.github}" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>`,
-    );
-  if (project.live)
-    links.push(
-      `<a href="${project.live}" class="btn btn-primary" target="_blank" rel="noopener">Live site ↗</a>`,
-    );
-  return links.length ? `<div class="modal-links">${links.join("")}</div>` : "";
+  if (project.github) links.push(`<a href="${project.github}" class="btn btn-ghost" target="_blank" rel="noopener">GitHub repository ↗</a>`);
+  if (project.live) links.push(`<a href="${project.live}" class="btn btn-primary" target="_blank" rel="noopener">View live project ↗</a>`);
+  return links.length ? `<div class="modal-links">${links.join("")}</div>` : '<p class="project-unavailable">No public demo or repository link is currently available.</p>';
 }
 
 function openModal(index) {
@@ -260,30 +281,30 @@ function closeModal() {
 projects.forEach((project, index) => {
   const card = document.createElement("article");
   card.className = "proj-card";
-  card.tabIndex = 0;
-  card.setAttribute("role", "button");
   card.innerHTML = `
-    <div class="proj-thumb">
-      <span class="proj-status">${project.status}</span>
-      <span class="proj-number">PROJECT ${String(index + 1).padStart(2, "0")}</span>
-    </div>
-    <div class="proj-body">
-      <h3>${project.title}</h3>
-      <p>${project.summary}</p>
-      <div class="proj-tags">${project.tech
-        .slice(0, 4)
-        .map((tech) => `<span>${tech}</span>`)
-        .join("")}</div>
-      <div class="proj-link-hint">Open case study →</div>
+    <button class="proj-open" type="button" aria-label="View details for ${project.title}">
+      <div class="proj-thumb proj-thumb-${project.preview}">
+        <span class="proj-status">${project.status}</span>
+        <span class="proj-number mono">PROJECT ${String(index + 1).padStart(2, "0")}</span>
+        <div class="proj-preview-art" aria-hidden="true">
+          <span class="preview-window"><i></i><i></i><i></i><b></b><em></em></span>
+          <span class="preview-caption mono">${project.category.toUpperCase()}</span>
+        </div>
+      </div>
+      <div class="proj-body">
+        <span class="proj-category mono">${project.category}</span>
+        <h3>${project.title}</h3>
+        <p>${project.summary}</p>
+        <div class="proj-tags">${project.tech.slice(0, 4).map((tech) => `<span>${tech}</span>`).join("")}</div>
+        <span class="proj-link-hint">View project details <span aria-hidden="true">↗</span></span>
+      </div>
+    </button>
+    <div class="proj-card-actions">
+      ${project.live ? `<a href="${project.live}" target="_blank" rel="noopener">Live preview ↗</a>` : ""}
+      ${project.github ? `<a href="${project.github}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}
     </div>
   `;
-  card.addEventListener("click", () => openModal(index));
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openModal(index);
-    }
-  });
+  card.querySelector(".proj-open")?.addEventListener("click", () => openModal(index));
   projectsGrid?.appendChild(card);
 });
 
