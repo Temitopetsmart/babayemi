@@ -1100,3 +1100,48 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .hero-title, .hero-role, .hero-sub, .hero-cta { animation: none; }
 }
+
+
+/* Phase 2 — project showcase */
+.projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.proj-card { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.proj-card:hover { transform: translateY(-5px); border-color: var(--gold-dim); box-shadow: var(--shadow); }
+.proj-open { display: block; width: 100%; padding: 0; border: 0; text-align: left; color: inherit; background: transparent; cursor: pointer; font: inherit; }
+.proj-thumb { position: relative; display: grid; min-height: 230px; overflow: hidden; place-items: center; padding: 22px; background: radial-gradient(ellipse at 70% 20%, rgba(194,155,89,.18), transparent 52%), var(--bg-alt); border-bottom: 1px solid var(--border); }
+.proj-status { position: absolute; z-index: 2; top: 16px; left: 16px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 30px; background: var(--surface); color: var(--text-muted); font-size: 10px; }
+.proj-number { position: absolute; z-index: 2; top: 19px; right: 16px; color: var(--text-muted); font-size: 9px; letter-spacing: .12em; }
+.proj-preview-art { position: relative; width: min(76%, 330px); aspect-ratio: 1.65; transform: perspective(800px) rotateY(-8deg) rotateX(3deg); }
+.preview-window { position: absolute; inset: 0; display: grid; grid-template-columns: 22% 1fr; grid-template-rows: 12% 1fr; gap: 8px; padding: 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: #151922; box-shadow: 0 20px 55px rgba(0,0,0,.3); }
+.preview-window i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.preview-window i:nth-child(2) { margin-left: 9px; margin-top: -13px; opacity: .6; }
+.preview-window i:nth-child(3) { margin-left: 18px; margin-top: -26px; opacity: .35; }
+.preview-window b { grid-column: 1; grid-row: 2; border-radius: 4px; background: linear-gradient(180deg, rgba(194,155,89,.3), rgba(194,155,89,.06)); }
+.preview-window em { grid-column: 2; grid-row: 2; border-radius: 4px; background: repeating-linear-gradient(180deg, rgba(255,255,255,.18) 0 5px, transparent 5px 15px); }
+.preview-caption { position: absolute; right: 5%; bottom: -22px; color: var(--gold); font-size: 9px; letter-spacing: .2em; }
+.proj-thumb-oga-awards { background: radial-gradient(ellipse at 50% 40%, rgba(194,155,89,.24), transparent 58%), #11100e; }
+.proj-thumb-herbora { background: radial-gradient(ellipse at 50% 40%, rgba(111,153,105,.22), transparent 58%), #101713; }
+.proj-thumb-ticketing { background: radial-gradient(ellipse at 50% 40%, rgba(91,137,183,.2), transparent 58%), #10151d; }
+.proj-thumb-recycling { background: radial-gradient(ellipse at 50% 40%, rgba(94,159,118,.22), transparent 58%), #101813; }
+.proj-body { padding: 22px 22px 16px; }
+.proj-category { color: var(--gold); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+.proj-body h3 { margin: 9px 0 10px; font-size: 20px; line-height: 1.3; letter-spacing: -.035em; }
+.proj-body p { min-height: 68px; margin: 0 0 16px; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
+.proj-body .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.proj-link-hint { display: flex; justify-content: space-between; margin-top: 19px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--text); font-size: 12px; font-weight: 600; }
+.proj-link-hint span { color: var(--gold); }
+.proj-card-actions { display: flex; gap: 16px; padding: 0 22px 20px; }
+.proj-card-actions a { color: var(--gold); font-size: 11px; font-weight: 600; text-decoration: none; }
+.proj-card-actions a:hover { text-decoration: underline; }
+.project-unavailable { color: var(--text-muted); font-size: 13px; }
+@media (max-width: 700px) {
+  .projects-grid { grid-template-columns: 1fr; gap: 16px; }
+  .proj-thumb { min-height: 205px; }
+  .proj-body { padding: 18px 18px 14px; }
+  .proj-body h3 { font-size: 18px; }
+  .proj-body p { min-height: 0; }
+  .proj-card-actions { padding: 0 18px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proj-card { transition: none; }
+  .proj-card:hover { transform: none; }
+}
