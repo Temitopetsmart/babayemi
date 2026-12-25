@@ -66,6 +66,7 @@ revealEls.forEach((el) => {
   if (!el.classList.contains("hero-inner") && !el.classList.contains("stats"))
     el.classList.add("reveal");
 });
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -88,7 +89,7 @@ const counterObserver = new IntersectionObserver(
       if (!entry.isIntersecting) return;
       const el = entry.target;
       const target = Number(el.dataset.count || 0);
-      const duration = 900;
+      const duration = prefersReducedMotion ? 0 : 900;
       const start = performance.now();
       function tick(now) {
         const p = Math.min(1, (now - start) / duration);
@@ -254,7 +255,9 @@ function renderLinks(project) {
   return links.length ? `<div class="modal-links">${links.join("")}</div>` : '<p class="project-unavailable">No public demo or repository link is currently available.</p>';
 }
 
+let lastFocusedElement = null;
 function openModal(index) {
+  lastFocusedElement = document.activeElement;
   const project = projects[index];
   modalBody.innerHTML = `
     <span class="eyebrow mono">${project.tag}</span>
@@ -276,6 +279,7 @@ function closeModal() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  lastFocusedElement?.focus?.();
 }
 
 function projectInterfacePreview(project) {
@@ -366,10 +370,11 @@ contactForm?.addEventListener("submit", (event) => {
   const bodyText = encodeURIComponent(
     `Name: ${name}\nEmail: ${email}\n\n${message}`,
   );
-  window.location.href = `https://mail.google.com/mail/?view=cm&fs=1&to=babayemi.tm@gmail.com&su=${subject}&body=${bodyText}`;
+  window.location.href = `mailto:babayemi.tm@gmail.com?subject=${subject}&body=${bodyText}`;
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearNode = document.getElementById("year");
+if (yearNode) yearNode.textContent = new Date().getFullYear();
 
 
 // Hide the portrait image gracefully until the real photograph is added.
