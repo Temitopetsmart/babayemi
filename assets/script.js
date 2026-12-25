@@ -308,3 +308,10 @@ contactForm?.addEventListener("submit", (event) => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+
+// Hide the portrait image gracefully until the real photograph is added.
+const profilePortrait = document.querySelector(".hero-portrait");
+profilePortrait?.addEventListener("error", () => {
+  profilePortrait.hidden = true;
+});
