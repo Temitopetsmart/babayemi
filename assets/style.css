@@ -1224,3 +1224,21 @@ a, button, input, textarea { -webkit-tap-highlight-color:transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+/* Real project screenshots */
+.proj-screenshot {
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+}
+.modal-project-screenshot {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  margin: 18px 0 20px;
+  object-fit: contain;
+  object-position: top center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-alt);
+}
