@@ -111,6 +111,7 @@ const projects = [
     status: "Live",
     category: "Education",
     preview: "question-bank",
+    screenshot: "assets/images/projects/ogitech-past-questions-bank.jpg",
     tech: ["PHP", "MySQL", "JavaScript", "PWA", "SEO"],
     summary: "A searchable academic resource platform that helps OGITECH students access past questions by department and course.",
     problem: "Students need a central and accessible place to find relevant past questions for their courses.",
@@ -126,6 +127,7 @@ const projects = [
     status: "Live",
     category: "Events",
     preview: "oga-awards",
+    screenshot: "assets/images/projects/oga-awards.jpg",
     tech: ["PHP", "MySQL", "JavaScript", "Flutterwave", "PHPMailer"],
     summary: "A live awards platform supporting nominations, public participation, voting and event administration.",
     problem: "The awards event needed a digital platform for managing nominees, public voting and administrative operations.",
@@ -141,6 +143,7 @@ const projects = [
     status: "Demo available",
     category: "E-commerce",
     preview: "herbora",
+    screenshot: "assets/images/projects/herbora.jpg",
     tech: ["HTML", "CSS", "JavaScript", "Responsive UI"],
     summary: "A customer-facing e-commerce demo for a herbal products brand, designed around product discovery and a guided shopping journey.",
     problem: "The business needed a clear online shopping experience that could later connect to a production backend.",
@@ -156,6 +159,7 @@ const projects = [
     status: "Project repository",
     category: "Events",
     preview: "ticketing",
+    screenshot: "assets/images/projects/event-ticketing.jpg",
     tech: ["PHP", "MySQL", "JavaScript", "QR Code"],
     summary: "A web application for event registration and digital ticket administration.",
     problem: "Event organisers need a structured way to register attendees and manage event access information.",
@@ -171,6 +175,7 @@ const projects = [
     status: "Project repository",
     category: "Education",
     preview: "school",
+    screenshot: "assets/images/projects/school-management.jpg",
     tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     summary: "A school management application for organising school information and administrative activities.",
     problem: "School operations involve connected records and processes that are difficult to manage across disconnected tools.",
@@ -186,6 +191,7 @@ const projects = [
     status: "Project repository",
     category: "Education",
     preview: "recycling",
+    screenshot: "assets/images/projects/campus-recycling.jpg",
     tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     summary: "A campus-focused platform supporting recycling awareness and management activities.",
     problem: "Campus recycling initiatives benefit from better organisation of awareness, campaigns and related records.",
@@ -201,6 +207,7 @@ const projects = [
     status: "In development",
     category: "Education",
     preview: "multi-tenant",
+    screenshot: "assets/images/projects/multi-tenant-school.jpg",
     tech: ["PHP", "MySQL", "JavaScript", "Bootstrap", "PDO"],
     summary: "A multi-school management platform designed to let separate schools operate within one application.",
     problem: "Independent schools need their own administrative records without data being mixed with other schools.",
@@ -216,6 +223,7 @@ const projects = [
     status: "Built",
     category: "Automation",
     preview: "email",
+    screenshot: "assets/images/projects/gmail-bulk-email.jpg",
     tech: ["PHP", "MySQL", "Gmail API", "Google OAuth"],
     summary: "A web-based tool for managing email recipients and bulk campaigns through authorised Gmail accounts.",
     problem: "Managing recipient lists and campaign activity across email accounts can become difficult without a central workflow.",
@@ -231,6 +239,7 @@ const projects = [
     status: "In development",
     category: "Institutional",
     preview: "estate",
+    screenshot: "assets/images/projects/estate-management.jpg",
     tech: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     summary: "A departmental digital platform being developed for the OGITECH Estate Management Department.",
     problem: "Departmental information and processes can be difficult to coordinate through separate manual channels.",
@@ -262,6 +271,7 @@ function openModal(index) {
   modalBody.innerHTML = `
     <span class="eyebrow mono">${project.tag}</span>
     <h3 id="modalTitle">${project.title}</h3>
+    ${project.screenshot ? `<img class="modal-project-screenshot" src="${project.screenshot}" alt="Full project screenshot: ${project.title}" />` : ""}
     <div class="proj-tags">${project.tech.map((tech) => `<span>${tech}</span>`).join("")}</div>
     <div class="modal-kv"><h4>Problem</h4><p>${project.problem}</p></div>
     <div class="modal-kv"><h4>Solution</h4><p>${project.solution}</p></div>
@@ -310,16 +320,16 @@ function projectInterfacePreview(project) {
     </div>`;
 }
 
-function liveScreenshotUrl(url) {
-  return `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1200`;
+function projectScreenshot(project) {
+  return project.screenshot
+    ? `<img class="proj-screenshot" src="${project.screenshot}" alt="Actual screenshot of ${project.title}" loading="lazy" decoding="async" />`
+    : "";
 }
 
 projects.forEach((project, index) => {
   const card = document.createElement("article");
   card.className = "proj-card";
-  const livePreview = project.live
-    ? `<img class="proj-screenshot" src="${liveScreenshotUrl(project.live)}" alt="Screenshot preview of ${project.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`
-    : "";
+  const livePreview = projectScreenshot(project);
   card.innerHTML = `
     <button class="proj-open" type="button" aria-label="View details for ${project.title}">
       <div class="proj-thumb proj-thumb-${project.preview}">
